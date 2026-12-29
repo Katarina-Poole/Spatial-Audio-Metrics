@@ -138,8 +138,9 @@ def itd_estimator_maxiacce(hrir,fs, upper_cut_freq = 3000, filter_order = 10):
         correlation     = sn.correlate(np.abs(sn.hilbert(loc_l)),np.abs(sn.hilbert(loc_r)))
         maxiacc.append(np.max(np.abs(correlation)))
         idx_lag         = np.argmax(np.abs(correlation))
-        itd_samps.append(idx_lag - np.shape(hrir)[2])
-    itd_s = itd_samps/fs
+        # In a full correlation, zero lag is at index len(second input) - 1.
+        itd_samps.append(idx_lag - (len(loc_r) - 1))
+    itd_s = np.asarray(itd_samps)/fs
     
     return itd_s,itd_samps,maxiacc
 
